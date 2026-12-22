@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinovaa Studio — AI-Powered Digital Growth Studio</title>
+<meta name="description" content="Sinovaa Studio is a creative digital studio combining AI, modern design, technology and strategic thinking to help businesses grow online. Create. Innovate. Grow.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235a54f0'/%3E%3Cstop offset='.6' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens & base ============ */
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f8f9fe;
+  --ink:#12152f;
+  --ink-2:#3d4260;
+  --muted:#656b85;
+  --line:#e7e9f4;
+  --brand:#5a54f0;
+  --brand-2:#8b5cf6;
+  --cyan:#22d3ee;
+  --grad:linear-gradient(120deg,#5a54f0 0%,#8b5cf6 55%,#22d3ee 110%);
+  --shadow-lg:0 40px 80px -40px rgba(18,21,47,.28);
+  --radius:22px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+h1,h2,h3,h4{font-family:'Sora','Inter',system-ui,sans-serif;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.container{width:min(100% - 2.5rem,1180px);margin-inline:auto}
+section{position:relative;scroll-margin-top:92px}
+::selection{background:rgba(90,84,240,.16)}
+:focus-visible{outline:3px solid rgba(90,84,240,.45);outline-offset:2px;border-radius:8px}
+.skip{position:fixed;top:-70px;left:1rem;z-index:300;background:var(--brand);color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-weight:600;transition:top .3s}
+.skip:focus{top:1rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ Eyebrow & section headers ============ */
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.76rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--brand);background:rgba(90,84,240,.08);border:1px solid rgba(90,84,240,.18);padding:.45rem 1rem;border-radius:999px}
+.eyebrow .e-dot{width:7px;height:7px;border-radius:50%;background-image:var(--grad);flex:none}
+.eyebrow.light{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3);color:#fff}
+.sec-head{max-width:740px;margin:0 auto 3.2rem;text-align:center}
+.sec-head h2{font-size:clamp(1.85rem,3.6vw,2.65rem);margin:1.15rem 0 .95rem}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* ============ Buttons ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:999px;font-weight:600;font-size:.97rem;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s,color .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn-primary{color:#fff;background-image:var(--grad);box-shadow:0 14px 30px -12px rgba(90,84,240,.6)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(90,84,240,.65)}
+.btn-ghost{color:var(--ink);background:#fff;border:1.5px solid var(--line);box-shadow:0 8px 20px -10px rgba(18,21,47,.14)}
+.btn-ghost:hover{border-color:rgba(90,84,240,.5);color:var(--brand);transform:translateY(-2px)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(10,10,40,.5)}
+.btn-outline-w{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06)}
+.btn-outline-w:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.btn-sm{padding:.62rem 1.3rem;font-size:.9rem}
+
+/* ============ Header ============ */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:120;border-bottom:1px solid transparent;transition:background .3s,box-shadow .3s,border-color .3s}
+.site-header.scrolled{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line);box-shadow:0 12px 32px -20px rgba(18,21,47,.2)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:76px}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:'Sora',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.02em}
+.logo-mark{width:38px;height:38px;border-radius:11px;background-image:var(--grad);display:grid;place-items:center;color:#fff;font-size:1.05rem;font-weight:800;box-shadow:0 10px 20px -8px rgba(90,84,240,.6);flex:none}
+.logo b{color:var(--ink)}
+.logo .logo-sub{color:var(--muted);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:1.55rem}
+.nav-links a{font-size:.94rem;font-weight:500;color:var(--ink-2);position:relative;padding:.35rem 0}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;background-image:var(--grad);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--brand)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:#fff;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex:none}
+.burger span{width:20px;height:2px;border-radius:2px;background:var(--ink);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-panel{display:none}
+
+/* ============ Hero ============ */
+.hero{padding:9.6rem 0 5.6rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(46rem 30rem at 10% -8%,rgba(90,84,240,.14),transparent 60%),
+  radial-gradient(40rem 26rem at 92% 2%,rgba(34,211,238,.13),transparent 62%),
+  radial-gradient(36rem 24rem at 74% 96%,rgba(139,92,246,.11),transparent 60%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(90,84,240,.10) 1px,transparent 1.4px);background-size:26px 26px;mask-image:radial-gradient(38rem 24rem at 78% 30%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(38rem 24rem at 78% 30%,#000 0%,transparent 70%)}
+.hero-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:3.5rem;align-items:center;position:relative;z-index:1}
+.hero-copy h1{font-size:clamp(2.35rem,4.6vw,3.85rem);margin:1.4rem 0 1.3rem;letter-spacing:-.03em}
+.hero-copy .lead{font-size:clamp(1.02rem,1.35vw,1.15rem);color:var(--muted);max-width:34rem}
+.hero-copy .lead + .lead{margin-top:.9rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.1rem}
+.hero-points span{display:inline-flex;align-items:center;gap:.5rem;font-size:.84rem;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:.48rem .95rem;border-radius:999px;box-shadow:0 6px 14px -8px rgba(18,21,47,.1)}
+.hero-points .p-dot{width:7px;height:7px;border-radius:50%;background-image:var(--grad);flex:none}
+
+.hero-visual{position:relative;padding:1.4rem .3rem 2.2rem}
+.browser-card{position:relative;z-index:2;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg),0 22px 48px -32px rgba(90,84,240,.28)}
+.browser-top{display:flex;align-items:center;gap:.45rem;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:linear-gradient(#fcfcff,#f6f7fc)}
+.browser-top .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.url{flex:1;max-width:250px;margin-inline:auto;background:#eef0f8;color:var(--muted);font-size:.72rem;font-weight:500;padding:.32rem .8rem;border-radius:999px;text-align:center}
+.browser-body{padding:1.15rem 1.15rem 1.3rem}
+.mini-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:1rem}
+.mini-logo{display:flex;align-items:center;gap:.45rem;font-family:'Sora',sans-serif;font-weight:700;font-size:.74rem;color:var(--ink)}
+.mini-logo i{width:16px;height:16px;border-radius:5px;background-image:var(--grad);display:block;flex:none}
+.mini-links{display:flex;gap:.55rem}
+.mini-links i{width:26px;height:6px;border-radius:3px;background:#e7e9f4;display:block}
+.mini-btn{width:54px;height:20px;border-radius:999px;background-image:var(--grad);opacity:.92;flex:none}
+.mini-hero{background:linear-gradient(135deg,#f2f2ff,#edf9ff);border:1px solid #e8eafa;border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.mini-chip{display:inline-block;font-size:.62rem;font-weight:600;color:var(--brand);background:#fff;border:1px solid #dfe3f5;padding:.22rem .65rem;border-radius:999px;margin-bottom:.65rem}
+.mini-title{font-family:'Sora',sans-serif;font-weight:700;font-size:1.02rem;color:var(--ink);margin-bottom:.5rem;letter-spacing:-.01em}
+.mini-sub{height:7px;width:80%;border-radius:4px;background:#dfe3f5;margin-bottom:.38rem}
+.mini-sub.short{width:52%}
+.mini-row{display:flex;gap:.5rem;margin-top:.9rem}
+.mini-cta{height:25px;width:76px;border-radius:999px;background-image:var(--grad)}
+.mini-cta.ghost{background:#fff;border:1.5px solid #dfe3f5}
+.mini-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.mini-cards>div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.75rem;display:flex;flex-direction:column;gap:.5rem}
+.mini-ic{width:22px;height:22px;border-radius:7px;background-image:var(--grad);opacity:.92;flex:none}
+.mini-cards b{font-size:.68rem;font-weight:600;color:var(--ink-2)}
+.mini-line{height:6px;border-radius:3px;background:#eef0f8}
+
+.float-card{position:absolute;z-index:3;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 52px -26px rgba(18,21,47,.32);padding:.85rem 1rem;display:flex;gap:.8rem;align-items:center}
+.float-video{top:-3%;right:-3%;animation:floaty 6s ease-in-out infinite}
+.float-growth{bottom:-3%;left:-4%;animation:floaty 7s ease-in-out 1.2s infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fv-icon{width:40px;height:40px;border-radius:12px;background-image:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.fv-icon svg{width:15px;height:15px}
+.float-card strong{display:block;font-family:'Sora',sans-serif;font-size:.82rem;letter-spacing:-.01em}
+.float-card span{font-size:.7rem;color:var(--muted)}
+.progress{width:112px;height:5px;border-radius:99px;background:#eef0f8;margin-top:.5rem;overflow:hidden}
+.progress i{display:block;height:100%;width:30%;border-radius:99px;background-image:var(--grad);animation:prog 3.4s ease-in-out infinite}
+@keyframes prog{0%{width:12%}55%{width:88%}100%{width:12%}}
+.fg-bars{display:flex;align-items:flex-end;gap:4px;height:34px;flex:none}
+.fg-bars i{width:7px;border-radius:3px;background:#e3e6f5}
+.fg-bars i:nth-child(1){height:35%}
+.fg-bars i:nth-child(2){height:55%}
+.fg-bars i:nth-child(3){height:42%}
+.fg-bars i:nth-child(4){height:72%}
+.fg-bars i:nth-child(5){height:100%;background-image:var(--grad)}
+
+/* ============ Marquee ============ */
+.marquee{border-block:1px solid var(--line);background:linear-gradient(#fdfdff,#f8f9fe);padding:1rem 0;overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.m-set{display:flex;align-items:center;gap:2.6rem;padding-right:2.6rem}
+.m-set span{display:inline-flex;align-items:center;gap:2.6rem;font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;color:#8a90a8;white-space:nowrap;letter-spacing:.02em}
+.m-set .star{color:var(--brand);font-size:.85rem}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ About ============ */
+.about{padding:6.8rem 0;background:var(--bg-soft)}
+.about::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(34rem 20rem at 108% 30%,rgba(34,211,238,.08),transparent 60%)}
+.about-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center;position:relative}
+.about-copy h2{font-size:clamp(1.85rem,3.2vw,2.55rem);margin:1.15rem 0 1.25rem}
+.about-copy p{color:var(--muted);margin-bottom:1.05rem;max-width:37rem;font-size:1.01rem}
+.about-copy p strong{color:var(--ink);font-weight:600}
+.about-panel{display:flex;flex-direction:column;gap:1rem}
+.ap-main{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.7rem;box-shadow:0 32px 64px -38px rgba(18,21,47,.26)}
+.ap-main::before{content:"";position:absolute;inset:0;background:radial-gradient(22rem 12rem at 92% -20%,rgba(139,92,246,.15),transparent 60%),radial-gradient(18rem 11rem at -8% 112%,rgba(34,211,238,.13),transparent 60%);pointer-events:none}
+.ap-mark{position:relative;width:54px;height:54px;border-radius:15px;background-image:var(--grad);display:grid;place-items:center;color:#fff;font-family:'Sora',sans-serif;font-weight:800;font-size:1.35rem;box-shadow:0 14px 26px -10px rgba(90,84,240,.55);margin-bottom:1.05rem}
+.ap-main h3{position:relative;font-size:1.3rem;margin-bottom:.3rem}
+.ap-main>p{position:relative;color:var(--muted);font-size:.94rem}
+.ap-tags{position:relative;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.ap-tags span{font-size:.78rem;font-weight:600;padding:.38rem .85rem;border-radius:999px;color:var(--brand);background:rgba(90,84,240,.08);border:1px solid rgba(90,84,240,.16)}
+.ap-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.ap-tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.15rem;box-shadow:0 18px 36px -28px rgba(18,21,47,.24);transition:transform .25s,box-shadow .25s}
+.ap-tile:hover{transform:translateY(-4px);box-shadow:0 24px 44px -28px rgba(18,21,47,.3)}
+.ap-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;margin-bottom:.75rem}
+.ap-ic svg{width:18px;height:18px}
+.ap-ic.a{background:linear-gradient(135deg,#5a54f0,#7c6cf6)}
+.ap-ic.b{background:linear-gradient(135deg,#8b5cf6,#c26bf7)}
+.ap-ic.c{background:linear-gradient(135deg,#14b8c9,#22d3ee)}
+.ap-tile strong{display:block;font-family:'Sora',sans-serif;font-size:.92rem;margin-bottom:.25rem}
+.ap-tile span{font-size:.8rem;color:var(--muted)}
+
+/* ============ Services ============ */
+.services{padding:6.8rem 0}
+.services::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(38rem 22rem at -6% 6%,rgba(90,84,240,.07),transparent 60%)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;position:relative}
+.svc-card{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.9rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.svc-card::before{content:"";position:absolute;inset:0;background:radial-gradient(22rem 13rem at 100% 0%,rgba(90,84,240,.08),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 36px 64px -36px rgba(18,21,47,.3);border-color:rgba(90,84,240,.35)}
+.svc-card:hover::before{opacity:1}
+.svc-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
+.svc-num{font-family:'Sora',sans-serif;font-weight:700;font-size:.86rem;letter-spacing:.14em;color:#a7acc6}
+.svc-icon{width:52px;height:52px;border-radius:15px;background-image:var(--grad);display:grid;place-items:center;color:#fff;box-shadow:0 16px 28px -12px rgba(90,84,240,.55);flex:none}
+.svc-icon svg{width:23px;height:23px}
+.svc-card h3{font-size:1.26rem;margin-bottom:.7rem}
+.svc-card>p{color:var(--muted);font-size:.97rem;margin-bottom:1.2rem}
+.svc-offer{border-top:1px dashed var(--line);padding-top:1.15rem}
+.svc-offer h4{font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--ink-2);margin-bottom:.7rem}
+.svc-offer li{display:flex;align-items:flex-start;gap:.6rem;font-size:.92rem;color:var(--muted);padding:.3rem 0}
+.svc-offer li svg{width:15px;height:15px;flex:none;margin-top:.4rem;color:var(--brand)}
+.svc-card.wide{grid-column:1/-1}
+.svc-card.wide .svc-offer ul{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2.2rem}
+
+/* ============ Process ============ */
+.process{padding:6.8rem 0;background:linear-gradient(#fafbff,#f5f7ff)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;position:relative}
+.steps::before{content:"";position:absolute;top:24px;left:25px;right:25px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(90,84,240,.4),rgba(139,92,246,.4),rgba(34,211,238,.4))}
+.step{position:relative}
+.step-num{position:relative;z-index:1;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:700;font-size:1rem;color:#fff;background-image:var(--grad);box-shadow:0 14px 26px -12px rgba(90,84,240,.5),0 0 0 7px #f7f8ff;margin-bottom:1.25rem}
+.step h3{font-size:1.12rem;margin-bottom:.5rem}
+.step p{font-size:.92rem;color:var(--muted)}
+
+/* ============ Why ============ */
+.why{padding:6.8rem 0}
+.why-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.5rem}
+.why-card{grid-column:span 2;background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.75rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.why-card:nth-child(4),.why-card:nth-child(5){grid-column:span 3}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 30px 56px -34px rgba(18,21,47,.28);border-color:rgba(90,84,240,.32)}
+.why-ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:var(--brand);background:rgba(90,84,240,.09);border:1px solid rgba(90,84,240,.16);margin-bottom:1.05rem}
+.why-ic svg{width:21px;height:21px}
+.why-card h3{font-size:1.1rem;margin-bottom:.5rem}
+.why-card p{font-size:.93rem;color:var(--muted)}
+
+/* ============ Clients ============ */
+.clients{padding:6.8rem 0;background:var(--bg-soft)}
+.clients .sec-head{margin-bottom:2.6rem}
+.client-list{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;max-width:920px;margin:0 auto}
+.client-pill{display:inline-flex;align-items:center;gap:.65rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.78rem 1.4rem;font-weight:600;font-size:.95rem;color:var(--ink-2);box-shadow:0 12px 26px -20px rgba(18,21,47,.22);transition:transform .25s,border-color .25s,color .25s}
+.client-pill:hover{transform:translateY(-3px);color:var(--brand);border-color:rgba(90,84,240,.4)}
+.client-pill .p-dot{width:8px;height:8px;border-radius:50%;background-image:var(--grad);flex:none}
+
+/* ============ CTA ============ */
+.cta{padding:6.8rem 0 7.2rem}
+.cta-panel{position:relative;overflow:hidden;border-radius:30px;padding:clamp(2.5rem,5vw,4.6rem) clamp(1.6rem,5vw,4rem);text-align:center;color:#fff;background:linear-gradient(130deg,#5148e8 0%,#7a4ff0 48%,#9333ea 100%);box-shadow:0 52px 96px -48px rgba(90,60,240,.6)}
+.cta-panel::before,.cta-panel::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);pointer-events:none}
+.cta-panel::before{width:430px;height:430px;top:-230px;right:-150px}
+.cta-panel::after{width:360px;height:360px;bottom:-190px;left:-130px;border-color:rgba(255,255,255,.12)}
+.cta-panel h2{color:#fff;font-size:clamp(1.9rem,3.8vw,3rem);margin:1.25rem auto 1rem;max-width:22ch}
+.cta-panel p{color:rgba(255,255,255,.86);max-width:46rem;margin:0 auto;font-size:1.02rem}
+.cta-panel p + p{margin-top:.8rem}
+.cta-tag{position:relative;font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(1.02rem,1.6vw,1.15rem);margin:1.9rem auto 2.1rem}
+.cta-actions{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:.9rem;margin-bottom:0}
+.cta-divider{position:relative;display:flex;align-items:center;gap:1rem;max-width:26rem;margin:2.3rem auto 1.5rem;color:rgba(255,255,255,.82);font-size:.85rem;font-weight:500;letter-spacing:.02em}
+.cta-divider::before,.cta-divider::after{content:"";flex:1;height:1px;border-radius:1px;background:rgba(255,255,255,.25)}
+.cta-contacts{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:38rem;margin:0 auto}
+.contact-card{display:flex;align-items:center;gap:.95rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:1rem 1.25rem;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .25s,transform .25s}
+.contact-card:hover{background:rgba(255,255,255,.22);transform:translateY(-3px)}
+.contact-ic{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;flex:none}
+.contact-ic svg{width:21px;height:21px}
+.c-label{display:block;font-family:'Sora',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.c-value{display:block;font-size:1.02rem;font-weight:600;color:#fff;margin-top:.2rem;word-break:break-word}
+@media (max-width:640px){
+  .cta-contacts{grid-template-columns:1fr;max-width:26rem}
+}
+
+/* ============ Footer ============ */
+.site-footer{position:relative;overflow:hidden;background:#0d1026;color:#c6cae0;padding-top:4.4rem}
+.site-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(139,120,255,.65),rgba(34,211,238,.55),transparent)}
+.site-footer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(40rem 22rem at 90% 0%,rgba(90,84,240,.14),transparent 60%)}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;gap:2.6rem;padding-bottom:3rem;position:relative}
+.f-brand .logo b{color:#fff}
+.f-brand .logo .logo-sub{color:#9aa0bf}
+.f-brand p{font-size:.93rem;color:#9aa0bf;margin-top:1.05rem;max-width:27rem}
+.f-tag{font-family:'Sora',sans-serif;font-weight:600;color:#e8eaf6;font-size:.95rem;letter-spacing:.05em;margin-top:1.15rem}
+.f-col h4{color:#fff;font-family:'Sora',sans-serif;font-size:.98rem;margin-bottom:1.15rem}
+.f-col li{margin:.5rem 0}
+.f-col a{color:#9aa0bf;font-size:.93rem;transition:color .25s}
+.f-col a:hover{color:#fff}
+.f-tags{display:flex;flex-wrap:wrap;gap:.55rem}
+.f-tags span{font-size:.79rem;padding:.42rem .9rem;border-radius:999px;color:#b9bed8;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.f-keywords{position:relative;border-top:1px solid rgba(255,255,255,.09);padding:1.15rem 0;font-size:.85rem;color:#8b90ad;text-align:center;letter-spacing:.03em}
+.f-bottom{border-top:1px solid rgba(255,255,255,.09);padding:1.4rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8b90ad;position:relative}
+
+/* ============ Back to top ============ */
+.to-top{position:fixed;right:1.4rem;bottom:1.4rem;z-index:110;width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--brand);display:grid;place-items:center;box-shadow:0 18px 36px -16px rgba(18,21,47,.32);opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background-image:var(--grad);color:#fff;border-color:transparent}
+.to-top svg{width:20px;height:20px}
+
+/* ============ Reveal animations ============ */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ Responsive ============ */
+@media (max-width:1020px){
+  .hero{padding:8.2rem 0 4.6rem}
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-copy{max-width:40rem}
+  .hero-visual{max-width:620px;margin-top:.6rem}
+  .about-inner{grid-template-columns:1fr;gap:2.8rem}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps::before{display:none}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .why-card,.why-card:nth-child(4),.why-card:nth-child(5){grid-column:auto}
+  .why-card:nth-child(5){grid-column:1/-1}
+}
+@media (max-width:920px){
+  .nav-links,.header-cta{display:none}
+  .burger{display:flex}
+  .nav-panel{position:fixed;top:76px;left:0;right:0;z-index:115;display:flex;flex-direction:column;gap:.1rem;padding:1rem 1.5rem 1.6rem;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);box-shadow:0 32px 54px -32px rgba(18,21,47,.28);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility .3s}
+  .nav-panel.open{opacity:1;visibility:visible;transform:none}
+  .nav-panel a:not(.btn){padding:.85rem .35rem;font-weight:600;font-size:1.02rem;color:var(--ink-2);border-bottom:1px dashed var(--line)}
+  .nav-panel a:not(.btn):last-of-type{border-bottom:0}
+  .nav-panel .btn{margin-top:.9rem}
+}
+@media (max-width:760px){
+  .services-grid{grid-template-columns:1fr}
+  .svc-card.wide .svc-offer ul{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:1.7rem;max-width:560px}
+  .steps::before{display:block;top:25px;bottom:25px;left:24px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,rgba(90,84,240,.4),rgba(139,92,246,.4),rgba(34,211,238,.4))}
+  .f-grid{grid-template-columns:1fr;gap:2.2rem}
+  .f-bottom{justify-content:center;text-align:center}
+}
+@media (max-width:640px){
+  .hero{padding:7.2rem 0 3.8rem}
+  .float-video{top:-6%;right:-2%}
+  .float-growth{bottom:-5%;left:-2%}
+  .float-card{padding:.7rem .8rem}
+  .float-card strong{font-size:.76rem}
+  .progress{width:90px}
+  .hero-ctas .btn{flex:1 1 auto}
+  .ap-row{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .why-card:nth-child(5){grid-column:auto}
+  .sec-head{margin-bottom:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="logo" href="#home" aria-label="Sinovaa Studio — home">
+      <span class="logo-mark">S</span>
+      <span class="logo-word"><b>SINOVAA</b> <span class="logo-sub">STUDIO</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about" data-nav="about">About</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#process" data-nav="process">Process</a>
+      <a href="#why" data-nav="why">Why Us</a>
+      <a href="#clients" data-nav="clients">Clients</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="#contact">Let's Work Together</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navPanel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-panel" id="navPanel" aria-label="Mobile">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#why">Why Us</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-primary" href="#contact">Let's Work Together</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow reveal"><span class="e-dot"></span>AI-Powered Digital Growth Studio</span>
+      <h1 class="reveal" style="--d:.08s">We Turn Ideas Into <span class="grad-text">Digital Growth</span>.</h1>
+      <p class="lead reveal" style="--d:.16s">We help businesses stand out, attract attention, and grow in the digital world through creative content, modern websites, and intelligent digital strategies.</p>
+      <p class="lead reveal" style="--d:.22s">From AI-powered advertising to website development and social media solutions, we bring ideas to life and turn them into meaningful digital experiences.</p>
+      <div class="hero-ctas reveal" style="--d:.3s">
+        <a class="btn btn-primary" href="#contact">Let's Work Together
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13.5"/><path d="M12.5 5.5 19 12l-6.5 6.5"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#services">Explore Our Services</a>
+      </div>
+      <div class="hero-points reveal" style="--d:.38s">
+        <span><i class="p-dot"></i>Creative Content</span>
+        <span><i class="p-dot"></i>Modern Websites</span>
+        <span><i class="p-dot"></i>Digital Strategy</span>
+        <span><i class="p-dot"></i>AI Solutions</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" style="--d:.2s">
+      <div class="browser-card" aria-hidden="true">
+        <div class="browser-top">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <div class="url">sinovaa.studio</div>
+        </div>
+        <div class="browser-body">
+          <div class="mini-nav">
+            <span class="mini-logo"><i></i>SINOVAA</span>
+            <span class="mini-links"><i></i><i></i><i></i></span>
+            <span class="mini-btn"></span>
+          </div>
+          <div class="mini-hero">
+            <span class="mini-chip">AI-Powered Studio</span>
+            <div class="mini-title">We Turn Ideas Into Growth</div>
+            <div class="mini-sub"></div>
+            <div class="mini-sub short"></div>
+            <div class="mini-row"><span class="mini-cta"></span><span class="mini-cta ghost"></span></div>
+          </div>
+          <div class="mini-cards">
+            <div><span class="mini-ic"></span><b>Video</b><span class="mini-line"></span></div>
+            <div><span class="mini-ic"></span><b>Web</b><span class="mini-line"></span></div>
+            <div><span class="mini-ic"></span><b>Social</b><span class="mini-line"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-video" aria-hidden="true">
+        <span class="fv-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <div>
+          <strong>AI Video Ads</strong>
+          <span>Reels · TikTok · Commercials</span>
+          <div class="progress"><i></i></div>
+        </div>
+      </div>
+
+      <div class="float-card float-growth" aria-hidden="true">
+        <span class="fg-bars"><i></i><i></i><i></i><i></i><i></i></span>
+        <div>
+          <strong>Digital Growth</strong>
+          <span>Creative · Strategy · AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="m-set">
+      <span>Creative Content <b class="star">✦</b></span>
+      <span>Website Development <b class="star">✦</b></span>
+      <span>Digital Strategy <b class="star">✦</b></span>
+      <span>AI Solutions <b class="star">✦</b></span>
+      <span>AI Video &amp; Advertising <b class="star">✦</b></span>
+      <span>Social Media Strategy <b class="star">✦</b></span>
+      <span>Modern Web Design <b class="star">✦</b></span>
+      <span>Brand Growth <b class="star">✦</b></span>
+    </div>
+    <div class="m-set">
+      <span>Creative Content <b class="star">✦</b></span>
+      <span>Website Development <b class="star">✦</b></span>
+      <span>Digital Strategy <b class="star">✦</b></span>
+      <span>AI Solutions <b class="star">✦</b></span>
+      <span>AI Video &amp; Advertising <b class="star">✦</b></span>
+      <span>Social Media Strategy <b class="star">✦</b></span>
+      <span>Modern Web Design <b class="star">✦</b></span>
+      <span>Brand Growth <b class="star">✦</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-copy">
+      <span class="eyebrow reveal"><span class="e-dot"></span>About Us</span>
+      <h2 class="reveal" style="--d:.08s">Creativity Meets <span class="grad-text">Technology</span>.</h2>
+      <p class="reveal" style="--d:.14s">At <strong>Sinovaa Studio</strong>, we believe every business has the potential to become something bigger.</p>
+      <p class="reveal" style="--d:.18s">We are a creative digital studio combining artificial intelligence, modern design, technology, and strategic thinking to help businesses build a stronger digital presence.</p>
+      <p class="reveal" style="--d:.22s">Our goal goes beyond creating attractive visuals or websites. We focus on developing digital experiences that communicate your brand's value, connect with your audience, and support your business goals.</p>
+      <p class="reveal" style="--d:.26s">Whether you're a startup, a local business, or an established brand, we help you move forward with creative ideas and practical digital solutions.</p>
+    </div>
+    <div class="about-panel reveal" style="--d:.2s">
+      <div class="ap-main">
+        <span class="ap-mark">S</span>
+        <h3>Sinovaa Studio</h3>
+        <p>AI-Powered Digital Growth Studio</p>
+        <div class="ap-tags"><span>Create</span><span>Innovate</span><span>Grow</span></div>
+      </div>
+      <div class="ap-row">
+        <div class="ap-tile">
+          <span class="ap-ic a">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+          </span>
+          <strong>Artificial Intelligence</strong>
+          <span>Smarter, faster content production</span>
+        </div>
+        <div class="ap-tile">
+          <span class="ap-ic b">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4.7L12 12.9 3.5 8.2z"/><path d="M3.5 13l8.5 4.7 8.5-4.7"/></svg>
+          </span>
+          <strong>Modern Design</strong>
+          <span>Experiences that connect with your audience</span>
+        </div>
+        <div class="ap-tile">
+          <span class="ap-ic c">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <strong>Strategic Thinking</strong>
+          <span>Solutions built around your business goals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><span class="e-dot"></span>Our Services</span>
+      <h2 class="reveal" style="--d:.08s">Everything Your Business Needs to <span class="grad-text">Grow Digitally</span>.</h2>
+      <p class="reveal" style="--d:.14s">From AI-powered advertising to website development and social media solutions — flexible services you can combine into one complete digital solution.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="svc-card reveal">
+        <div class="svc-top">
+          <span class="svc-num">01</span>
+          <span class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></svg>
+          </span>
+        </div>
+        <h3>AI-Powered Video &amp; Advertising</h3>
+        <p>We create engaging promotional videos and creative advertisements using AI-powered tools and professional editing techniques. Our video solutions are designed to capture attention, communicate your message, and make your brand more memorable.</p>
+        <div class="svc-offer">
+          <h4>What we offer</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>AI-generated promotional videos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Social media video advertisements</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Product and service commercials</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Creative advertising concepts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Short-form videos for Instagram Reels, TikTok, and other platforms</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Video editing and visual storytelling</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-card reveal" style="--d:.1s">
+        <div class="svc-top">
+          <span class="svc-num">02</span>
+          <span class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="3.5"/><path d="M2.5 8.5h19"/><circle cx="6" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="9.2" cy="6" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+        </div>
+        <h3>Website Design &amp; Development</h3>
+        <p>Your website is often the first impression customers have of your business. We create modern, responsive, and user-friendly websites that represent your brand professionally.</p>
+        <div class="svc-offer">
+          <h4>What we offer</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Business websites</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Landing pages</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Personal portfolio websites</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Restaurant websites and digital menus</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>QR-code menus</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Service and booking pages</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Responsive website design for mobile and desktop</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-card reveal" style="--d:.06s">
+        <div class="svc-top">
+          <span class="svc-num">03</span>
+          <span class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg>
+          </span>
+        </div>
+        <h3>Social Media Content &amp; Strategy</h3>
+        <p>We help businesses create a consistent and professional social media presence through creative content and practical content strategies.</p>
+        <div class="svc-offer">
+          <h4>What we offer</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Social media content planning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Instagram content strategies</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Reels and post ideas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Story content planning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Profile optimization</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Creative captions and advertising copy</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Content calendars</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-card reveal" style="--d:.12s">
+        <div class="svc-top">
+          <span class="svc-num">04</span>
+          <span class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>
+          </span>
+        </div>
+        <h3>Digital Marketing &amp; Business Growth</h3>
+        <p>Creative content is only one part of business growth. We also help businesses explore opportunities, understand their audience, and improve their digital marketing approach.</p>
+        <div class="svc-offer">
+          <h4>What we offer</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Competitor research</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Brand positioning ideas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Digital marketing strategies</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Customer acquisition ideas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Promotional campaign concepts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Audience and content analysis</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Performance reviews and improvement recommendations</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="svc-card wide reveal">
+        <div class="svc-top">
+          <span class="svc-num">05</span>
+          <span class="svc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="currentColor" stroke="none"/></svg>
+          </span>
+        </div>
+        <h3>AI &amp; Creative Solutions</h3>
+        <p>We use modern AI technologies to explore new creative possibilities and make digital production more efficient.</p>
+        <div class="svc-offer">
+          <h4>What we offer</h4>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>AI-generated images and visual content</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Creative campaign concepts</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>AI-assisted branding materials</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Product visualization</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Digital creative experiments</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.7 4.7L19.5 7"/></svg>Custom visual content for businesses</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><span class="e-dot"></span>Our Process</span>
+      <h2 class="reveal" style="--d:.08s">From Idea to <span class="grad-text">Impact</span>.</h2>
+      <p class="reveal" style="--d:.14s">A clear, practical workflow that takes your idea from first conversation to measurable digital presence.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Discover</h3>
+        <p>We learn about your business, your audience, your goals, and what makes your brand unique.</p>
+      </div>
+      <div class="step reveal" style="--d:.08s">
+        <span class="step-num">02</span>
+        <h3>Plan</h3>
+        <p>We develop creative concepts and a practical plan based on your needs and objectives.</p>
+      </div>
+      <div class="step reveal" style="--d:.16s">
+        <span class="step-num">03</span>
+        <h3>Create</h3>
+        <p>Our team combines AI tools, design, and technology to produce your digital content and solutions.</p>
+      </div>
+      <div class="step reveal" style="--d:.24s">
+        <span class="step-num">04</span>
+        <h3>Launch</h3>
+        <p>We prepare your content or website for delivery and help you put your digital presence into action.</p>
+      </div>
+      <div class="step reveal" style="--d:.32s">
+        <span class="step-num">05</span>
+        <h3>Analyze &amp; Improve</h3>
+        <p>We review available performance data, identify opportunities, and suggest improvements for future campaigns.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ============ -->
+<section class="why" id="why">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><span class="e-dot"></span>Why Choose Sinovaa?</span>
+      <h2 class="reveal" style="--d:.08s">More Than Just <span class="grad-text">Digital Content</span>.</h2>
+      <p class="reveal" style="--d:.14s">We combine original ideas, modern AI tools, and business-focused thinking in every project we deliver.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <span class="why-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5h5M10.2 20.5h3.6"/><path d="M12 3.5a6.2 6.2 0 0 1 3.7 11.2c-.7.55-1.1 1.3-1.2 2.1l-.1.7h-4.8l-.1-.7c-.1-.8-.5-1.55-1.2-2.1A6.2 6.2 0 0 1 12 3.5z"/></svg>
+        </span>
+        <h3>Creative Thinking</h3>
+        <p>We focus on original ideas instead of generic content.</p>
+      </div>
+      <div class="why-card reveal" style="--d:.08s">
+        <span class="why-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>
+        </span>
+        <h3>AI-Powered Production</h3>
+        <p>We combine modern AI tools with human creativity and editing.</p>
+      </div>
+      <div class="why-card reveal" style="--d:.16s">
+        <span class="why-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <h3>Business-Focused Solutions</h3>
+        <p>Our work is designed around your business goals.</p>
+      </div>
+      <div class="why-card reveal" style="--d:.24s">
+        <span class="why-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l8.5 4.7L12 12.9 3.5 8.2z"/><path d="M3.5 13l8.5 4.7 8.5-4.7"/></svg>
+        </span>
+        <h3>Flexible Services</h3>
+        <p>Choose individual services or combine them into a complete digital solution.</p>
+      </div>
+      <div class="why-card reveal" style="--d:.32s">
+        <span class="why-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </span>
+        <h3>Continuous Improvement</h3>
+        <p>We use feedback and performance insights to improve future work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="clients" id="clients">
+  <div class="container">
+    <div class="sec-head">
+      <span class="eyebrow reveal"><span class="e-dot"></span>Who We Work With</span>
+      <h2 class="reveal" style="--d:.08s">Brands Ready to <span class="grad-text">Grow</span>.</h2>
+      <p class="reveal" style="--d:.14s">We work with businesses and brands looking to improve their digital presence, including:</p>
+    </div>
+    <div class="client-list">
+      <span class="client-pill reveal"><i class="p-dot"></i>Restaurants &amp; Cafés</span>
+      <span class="client-pill reveal" style="--d:.05s"><i class="p-dot"></i>Beauty &amp; Wellness Businesses</span>
+      <span class="client-pill reveal" style="--d:.1s"><i class="p-dot"></i>Dental &amp; Healthcare Clinics</span>
+      <span class="client-pill reveal" style="--d:.15s"><i class="p-dot"></i>Real Estate Agencies</span>
+      <span class="client-pill reveal" style="--d:.2s"><i class="p-dot"></i>Retail &amp; E-commerce Brands</span>
+      <span class="client-pill reveal" style="--d:.25s"><i class="p-dot"></i>Startups &amp; Entrepreneurs</span>
+      <span class="client-pill reveal" style="--d:.3s"><i class="p-dot"></i>Personal Brands &amp; Professionals</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-panel reveal">
+      <span class="eyebrow light"><span class="e-dot"></span>Let's Work Together</span>
+      <h2>Let's Build Something Different.</h2>
+      <p>Your business deserves more than an ordinary digital presence.</p>
+      <p>Whether you need a creative advertisement, a modern website, or a smarter content strategy, Sinovaa Studio is ready to help bring your next idea to life.</p>
+      <div class="cta-tag">Let's Create Something That Moves Your Business Forward.</div>
+      <div class="cta-actions">
+        <a class="btn btn-white" href="mailto:hello@sinovaa.studio?subject=Project%20Inquiry%20-%20Sinovaa%20Studio">Start Your Project
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13.5"/><path d="M12.5 5.5 19 12l-6.5 6.5"/></svg>
+        </a>
+      </div>
+      <div class="cta-divider">Or reach us directly</div>
+      <div class="cta-contacts">
+        <a class="contact-card" href="https://www.instagram.com/sinovaa.studio" target="_blank" rel="noopener" aria-label="Instagram — @sinovaa.studio">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="c-label">Instagram</span>
+            <span class="c-value">@sinovaa.studio</span>
+          </span>
+        </a>
+        <a class="contact-card" href="mailto:hello@sinovaa.studio" aria-label="Email — hello@sinovaa.studio">
+          <span class="contact-ic">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+          </span>
+          <span class="contact-meta">
+            <span class="c-label">Email</span>
+            <span class="c-value">hello@sinovaa.studio</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="f-grid">
+      <div class="f-brand">
+        <a class="logo" href="#home" aria-label="Sinovaa Studio — home">
+          <span class="logo-mark">S</span>
+          <span class="logo-word"><b>SINOVAA</b> <span class="logo-sub">STUDIO</span></span>
+        </a>
+        <p>AI-Powered Digital Growth Studio. We help businesses stand out, attract attention, and grow in the digital world.</p>
+        <div class="f-tag">Create. Innovate. Grow.</div>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#why">Why Sinovaa</a></li>
+          <li><a href="#clients">Who We Work With</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>Services</h4>
+        <div class="f-tags">
+          <span>AI-Powered Video &amp; Advertising</span>
+          <span>Website Design &amp; Development</span>
+          <span>Social Media Content &amp; Strategy</span>
+          <span>Digital Marketing &amp; Growth</span>
+          <span>AI &amp; Creative Solutions</span>
+        </div>
+      </div>
+    </div>
+    <div class="f-keywords">Creative Content&nbsp;&nbsp;|&nbsp;&nbsp;Website Development&nbsp;&nbsp;|&nbsp;&nbsp;Digital Strategy&nbsp;&nbsp;|&nbsp;&nbsp;AI Solutions</div>
+    <div class="f-bottom">
+      <span>© 2026 Sinovaa Studio. All Rights Reserved.</span>
+      <span>Create. Innovate. Grow.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Sticky header ---------- */
+  var header = document.querySelector('.site-header');
+  var toTop = document.getElementById('toTop');
+  function onScroll() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if (header) header.classList.toggle('scrolled', y > 24);
+    if (toTop) toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---------- Mobile navigation ---------- */
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('navPanel');
+  function closePanel() {
+    if (!burger || !panel) return;
+    burger.classList.remove('open');
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Open menu');
+  }
+  if (burger && panel) {
+    burger.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    panel.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', closePanel);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 920) closePanel();
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Scroll spy ---------- */
+  var navMap = {};
+  document.querySelectorAll('.nav-links a[data-nav], .nav-panel a[href^="#"]').forEach(function (a) {
+    var key = a.getAttribute('data-nav') || (a.getAttribute('href') || '').slice(1);
+    if (key) navMap[key] = navMap[key] || [];
+    if (key) navMap[key].push(a);
+  });
+  var sections = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var links = navMap[entry.target.id];
+        if (!links) return;
+        if (entry.isIntersecting) {
+          Object.keys(navMap).forEach(function (k) {
+            navMap[k].forEach(function (a) { a.classList.remove('active'); });
+          });
+          links.forEach(function (a) { a.classList.add('active'); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { spy.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
